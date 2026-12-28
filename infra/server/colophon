@@ -1,0 +1,101 @@
+#!/bin/bash
+# Looking after Colophon on its server. Run from anywhere with sudo (docs/server.md).
+#
+#   colophon start            build and start everything (also after changing .env)
+#   colophon stop             stop everything; data stays
+#   colophon update           back up, fetch the newest version, and start it
+#   colophon status           what is running, and how much memory it uses
+#   colophon logs [part]      what it says: api, worker, scheduler, web, caddy, backup…
+#   colophon admin <email>    make an account an admin
+#   colophon google           switch on "Continue with Google" (asks for its two keys)
+#   colophon backup           back up now
+#   colophon backups          list the backups
+#   colophon check-backup     open the newest backup with your key and try it out
+#   colophon restore <file>   put a backup back (asks first)
+#   colophon reprocess        clean every article again, in the background (after a restore)
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+[ -f .env ] || { echo 'Run infra/server/setup.sh first.'; exit 1; }
+compose() { docker compose "$@"; }
+# Without input of its own, or it would swallow what is typed or piped for a later question.
+in_backup() { compose exec -T backup "$@" < /dev/null; }
+
+# Opens an encrypted backup with a key typed here, never stored.
+with_key() {
+  local key
+  read -rsp 'The key to your backups (hidden): ' key; echo
+  printf '%s\n' "$key" | compose exec -T backup restore.sh "$@"
+}
+
+case "${1:-}" in
+  start)
+    # One at a time: two cores and shared memory.
+    COMPOSE_PARALLEL_LIMIT=1 compose build
+    compose up --detach --wait --wait-timeout 600
+    docker image prune --force > /dev/null
+    echo "Running at https://$(sed -n 's/^DOMAIN=//p' .env)"
+    ;;
+  stop) compose down ;;
+  update)
+    in_backup backup.sh
+    # The code belongs to whoever cloned it; git refuses to work on it as somebody else.
+    sudo -u "$(stat -c %U ../..)" git -C ../.. pull --ff-only
+    exec ./colophon start
+    ;;
+  status)
+    compose ps
+    docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}'
+    df -h /
+    ;;
+  logs) compose logs --follow --tail 100 ${2:+"$2"} ;;
+  admin)
+    email=${2:?which email?}
+    # psql quotes the address itself (:'email'), so it can't be read as SQL.
+    found=$(echo "update users set is_admin = true where email = lower(:'email') and email_verified_at is not null returning email" \
+      | compose exec -T postgres psql -U colophon -d colophon -v email="$email" -tAq)
+    [ -n "$found" ] || { echo "No confirmed account $email. Sign up on the website first."; exit 1; }
+    echo "$found is now an admin. The page is at /admin."
+    ;;
+  google)
+    echo "Redirect address to enter at Google: https://$(sed -n 's/^DOMAIN=//p' .env)/api/auth/google/callback"
+    read -rp 'Client ID: ' id
+    read -rsp 'Client secret (hidden): ' key; echo
+    # A slip while pasting should be noticed here, and nothing odd may end up in .env.
+    [[ $id =~ ^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$ ]] \
+      || { echo 'That is not a client ID: it ends in .apps.googleusercontent.com. Nothing changed.'; exit 1; }
+    [[ $key =~ ^[A-Za-z0-9_-]{20,100}$ ]] \
+      || { echo 'That does not look like a client secret. Nothing changed.'; exit 1; }
+    sed -i '/^GOOGLE_CLIENT_/d' .env
+    printf 'GOOGLE_CLIENT_ID=%s\nGOOGLE_CLIENT_SECRET=%s\n' "$id" "$key" >> .env
+    compose up --detach --wait --wait-timeout 300 api web
+    echo 'Done. The button is on the sign-in page.'
+    ;;
+  backup) in_backup backup.sh ;;
+  backups)
+    in_backup ls -lh /backups
+    in_backup bash -c '[ -z "$BACKUP_BUCKET" ] || rclone ls "offsite:$BACKUP_BUCKET"'
+    ;;
+  check-backup)
+    newest=$(in_backup bash -c 'ls -1 /backups/colophon-*.age | tail -1')
+    [ -n "$newest" ] || { echo 'There is no backup yet.'; exit 1; }
+    echo "$newest"
+    with_key --into colophon_check "$newest"
+    ;;
+  restore)
+    file=$(basename "${2:?which file? see: colophon backups}")
+    # Not here (a new server)? Then from the other place.
+    in_backup bash -c 'test -f "/backups/$1" || rclone copyto "offsite:$BACKUP_BUCKET/daily/$1" "/backups/$1" \
+      || rclone copyto "offsite:$BACKUP_BUCKET/weekly/$1" "/backups/$1"' _ "$file"
+    read -rp "This replaces everything on this server with $file. Type \"replace\": " answer
+    [ "$answer" = replace ] || exit 1
+    compose stop api worker scheduler
+    with_key --replace "/backups/$file" || { compose start api worker scheduler; exit 1; }
+    # Fetching and undo go on from the backup; the newer database version is applied again.
+    exec ./colophon start
+    ;;
+  reprocess)
+    # An older version number is what the worker looks for every ten minutes.
+    compose exec -T postgres psql -U colophon -d colophon -c 'update entries set sanitizer_version = 1 where sanitizer_version > 1'
+    ;;
+  *) sed -n '4,15p' "$0" ;;
+esac

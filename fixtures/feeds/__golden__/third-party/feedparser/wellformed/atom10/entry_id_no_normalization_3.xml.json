@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:http://www.EXAMPLE.org/thing",
+        "guid": "http://www.EXAMPLE.org/thing",
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

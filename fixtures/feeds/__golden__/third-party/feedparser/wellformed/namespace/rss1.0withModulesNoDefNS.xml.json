@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rdf",
+    "title": "RSS Tests - RSS 1.0 no Default NS",
+    "siteUrl": "http://www.pocketsoap.com/rssTests/rss1.0withModulesNoDefNS.xml",
+    "description": "A set of test RSS files for examining the state of extension support in RSS aggregators",
+    "lang": "en-gb",
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "u:http://www.pocketsoap.com/weblog/rssTests/rss1.0withModulesNoDefNS.xml",
+        "guid": null,
+        "url": "http://www.pocketsoap.com/weblog/rssTests/rss1.0withModulesNoDefNS.xml#1",
+        "canonicalUrl": "http://www.pocketsoap.com/weblog/rssTests/rss1.0withModulesNoDefNS.xml",
+        "title": "Test Item - RSS 1.0 no Default NS",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "This is a fairly standard RSS 1.0 feed with a few modules, with no localname clashes, any aggregator that supports RSS 1.0 should handle this fine. This doesn't use\n\t\tany default namespace declarations, all namespaces are mapped to prefixes. As far the namespace spec is concerned this is identical to the rss1.0withModules.xml version (RSS 1.0 no Default NS)",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:http://guid.example.com/",
+        "guid": "http://guid.example.com/",
+        "url": "http://link.example.com/",
+        "canonicalUrl": "http://link.example.com/",
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

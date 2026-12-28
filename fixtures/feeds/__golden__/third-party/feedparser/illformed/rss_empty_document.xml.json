@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "code": "parse",
+    "reason": "not_a_feed",
+    "message": "No XML document found"
+  }
+}

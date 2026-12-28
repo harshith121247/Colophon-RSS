@@ -1,0 +1,196 @@
+# Full stack built from infra/docker/Dockerfile: `pnpm stack:up`, then open
+# http://localhost:8080. Used by CI as a smoke test. Credentials are for local use only;
+# production configuration arrives in Phase 10.
+name: colophon
+
+# Healthchecks use Node's fetch because the Debian slim images ship without wget/curl.
+
+x-node-app: &node-app
+  build: &node-app-build
+    context: ../..
+    dockerfile: infra/docker/Dockerfile
+    target: node-runtime
+  restart: unless-stopped
+  environment: &node-app-env
+    NODE_ENV: production
+    LOG_LEVEL: info
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_USER: colophon
+      POSTGRES_PASSWORD: colophon
+      POSTGRES_DB: colophon
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U colophon -d colophon']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.58
+    # Local-only placeholder credentials (same as .env.example), so S3 auth is exercised.
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+    volumes:
+      - seaweeddata:/data
+      - ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+
+  # Fake inbox: every email the app sends appears at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports: ['8025:8025']
+
+  # Applies database migrations once, then exits; the API waits for it to succeed.
+  migrate:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      target: migrate
+    restart: 'no'
+    environment:
+      DATABASE_URL: postgres://colophon:colophon@postgres:5432/colophon
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *node-app
+    build:
+      <<: *node-app-build
+      args: { APP: api }
+    environment:
+      <<: *node-app-env
+      PORT: '4000'
+      DATABASE_URL: postgres://colophon:colophon@postgres:5432/colophon
+      REDIS_URL: redis://redis:6379
+      SMTP_URL: smtp://mailpit:1025
+      APP_ORIGIN: http://localhost:8080
+      # Local stack is plain http; production (Phase 10) uses HTTPS and secure cookies.
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY: 'true'
+      # The image proxy caches in object storage and verifies the worker's signatures.
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_BUCKET: colophon
+      S3_ACCESS_KEY_ID: dev-access-key
+      S3_SECRET_ACCESS_KEY: dev-secret-key
+      IMAGE_PROXY_KEYS: dev:local-stack-image-proxy-key-not-for-production
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      mailpit: { condition: service_started }
+      seaweedfs: { condition: service_started }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4000/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    <<: *node-app
+    build:
+      <<: *node-app-build
+      args: { APP: worker }
+    # Metrics for local inspection; bound to this computer only.
+    ports: ['127.0.0.1:9101:9101']
+    environment:
+      <<: *node-app-env
+      REDIS_URL: redis://redis:6379
+      OPS_PORT: '9101'
+      DATABASE_URL: postgres://colophon:colophon@postgres:5432/colophon
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_BUCKET: colophon
+      S3_ACCESS_KEY_ID: dev-access-key
+      S3_SECRET_ACCESS_KEY: dev-secret-key
+      # Local-only signing key for proxied images; production sets its own (Phase 10).
+      IMAGE_PROXY_KEYS: dev:local-stack-image-proxy-key-not-for-production
+      # CI sets this to false: tests never reach the public internet.
+      KEEP_CATALOG_READY: ${KEEP_CATALOG_READY:-true}
+    depends_on:
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+      seaweedfs: { condition: service_started }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:9101/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  scheduler:
+    <<: *node-app
+    build:
+      <<: *node-app-build
+      args: { APP: scheduler }
+    ports: ['127.0.0.1:9102:9102']
+    environment:
+      <<: *node-app-env
+      OPS_PORT: '9102'
+      DATABASE_URL: postgres://colophon:colophon@postgres:5432/colophon
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:9102/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      target: web-runtime
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    ports: ['8080:80']
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  seaweeddata:

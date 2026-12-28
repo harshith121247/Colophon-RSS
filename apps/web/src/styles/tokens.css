@@ -1,0 +1,120 @@
+/*
+ * Colophon design tokens: the only place colours, type, spacing, radii and motion are set.
+ * Components use var(--…) and never raw values (CLAUDE.md, "UI & design").
+ */
+:root {
+  color-scheme: light dark;
+
+  /* White and grey. The photos and the websites' own icons bring the colour. */
+  --paper: light-dark(#ffffff, #17181a);
+  --paper-raised: light-dark(#ffffff, #212326);
+  --surface-hover: light-dark(#f6f7f7, #1f2124);
+  --surface-selected: light-dark(#f0f1f2, #292c30);
+  --ink: light-dark(#1f2326, #eceef0);
+  --ink-body: light-dark(#33383c, #d3d7da);
+  --ink-muted: light-dark(#666d74, #9aa1a8);
+  --hairline: light-dark(#ebedee, #2a2d30);
+  --hairline-strong: light-dark(#8d949a, #6d747b);
+  --icon-blank: #6f7981;
+  --on-icon-blank: #ffffff;
+  --scrim: light-dark(rgb(20 24 28 / 0.28), rgb(0 0 0 / 0.55));
+
+  /* The one accent: where you are, a view's main action, and focus rings. */
+  --accent: light-dark(#117a43, #5fce8d);
+  --on-accent: light-dark(#ffffff, #062614);
+
+  /* Books on the shelf at the end of a list: Colophon's green, from pale to deep. */
+  --book-pale: light-dark(#e3f2e8, #1c3527);
+  --book-deep: light-dark(#0b5430, #2b6b47);
+  --on-book-deep: #ffffff;
+
+  /* Behind a featured topic's photo, and in its place until there is one. */
+  --topic-technology: #3a4a8c;
+  --topic-science: #1d5c73;
+  --topic-design: #8a4b2f;
+  --topic-food: #3f6b35;
+  --on-topic: #ffffff;
+  --topic-shade: linear-gradient(rgb(12 14 16 / 0.72), rgb(12 14 16 / 0.12) 55%);
+
+  /* Type */
+  --font-ui: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-body: var(--font-ui);
+  --font-code: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --text-1: 0.8125rem; /* 13: metadata, hints */
+  --text-2: 0.875rem; /* 14: controls, summaries */
+  --text-3: 1rem; /* 16: list titles, forms */
+  --text-4: 1.25rem; /* 20: section titles */
+  --text-5: 1.75rem; /* 28: view titles */
+  --text-6: 2.125rem; /* 34: article title */
+
+  /* The front page only: its headline and its section titles. */
+  --front-1: clamp(2.125rem, 1.3rem + 3.6vw, 3.875rem);
+  --front-2: clamp(1.75rem, 1.35rem + 1.6vw, 2.375rem);
+
+  --weight-strong: 650;
+
+  /* Reader preferences (each reader's own choice overrides these) */
+  --reading-size: 1.0625rem;
+  --reading-width: 42rem;
+  --reading-leading: 1.7;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --front-gap: clamp(56px, 9vw, 112px);
+
+  --row-gap: var(--space-4);
+  --sidebar: 252px;
+  --column: 47.5rem;
+
+  --radius: 6px;
+  --radius-float: 8px;
+  --radius-card: 10px;
+  --shadow-float: light-dark(0 6px 24px rgb(20 24 28 / 0.12), 0 6px 24px rgb(0 0 0 / 0.5));
+
+  --motion: 120ms ease-out;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Each reader's own choices (Settings), set on <html>. */
+:root[data-text='small'] {
+  --reading-size: 0.9375rem;
+}
+:root[data-text='large'] {
+  --reading-size: 1.1875rem;
+}
+:root[data-text='largest'] {
+  --reading-size: 1.375rem;
+}
+:root[data-width='narrow'] {
+  --reading-width: 35rem;
+}
+:root[data-width='wide'] {
+  --reading-width: 52rem;
+}
+:root[data-article='serif'] {
+  --font-body: var(--font-serif);
+}
+:root[data-density='compact'] {
+  --row-gap: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0s;
+  }
+}

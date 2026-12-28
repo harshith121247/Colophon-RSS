@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:eb8e327db85c3a2f178c23c78fc93012",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "<img src=\"http://www.ragingplatypus.com/i/cam-full.jpg\" onunload=\"location.href='http://www.ragingplatypus.com/';\">",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

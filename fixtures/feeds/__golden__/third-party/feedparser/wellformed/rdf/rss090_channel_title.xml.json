@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rdf",
+    "title": "Example title",
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:5a3380e840e54e947fca9ab2ccd69ca5",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Item title",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

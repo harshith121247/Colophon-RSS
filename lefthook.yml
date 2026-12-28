@@ -1,0 +1,24 @@
+# Git hooks (CLAUDE.md §2, Version control). Installed automatically by `pnpm install`.
+# Never bypass with --no-verify.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: secret scan
+      run: |
+        if ! command -v gitleaks >/dev/null 2>&1; then
+          echo "gitleaks is required to commit. Install it with: brew install gitleaks"
+          exit 1
+        fi
+        gitleaks git --pre-commit --staged --redact --no-banner
+    - name: lint
+      glob: '*.{ts,tsx,js,mjs,cjs}'
+      run: pnpm exec eslint --max-warnings=0 {staged_files}
+    - name: format
+      glob: '*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}'
+      run: pnpm exec prettier --check {staged_files}
+
+commit-msg:
+  jobs:
+    - name: conventional commit message
+      run: pnpm exec commitlint --edit {1}

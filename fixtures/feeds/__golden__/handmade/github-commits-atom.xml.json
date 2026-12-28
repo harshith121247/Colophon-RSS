@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": "Recent Commits to repo:main",
+    "siteUrl": "https://github.example/sample/repo/commits/main",
+    "description": null,
+    "lang": "en-US",
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:tag:github.example,2008:Grit::Commit/0123456789abcdef0123456789abcdef01234567",
+        "guid": "tag:github.example,2008:Grit::Commit/0123456789abcdef0123456789abcdef01234567",
+        "url": "https://github.example/sample/repo/commit/0123456789abcdef",
+        "canonicalUrl": "https://github.example/sample/repo/commit/0123456789abcdef",
+        "title": "fix: handle the <placeholder> case",
+        "author": "sample",
+        "publishedAt": "2026-06-01T08:30:00.000Z",
+        "updatedAt": "2026-06-01T08:30:00.000Z",
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "<pre style='white-space:pre-wrap;width:81ex'>fix: handle the &lt;placeholder&gt; case</pre>",
+        "enclosures": []
+      }
+    ]
+  }
+}

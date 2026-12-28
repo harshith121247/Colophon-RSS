@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:70a69e47aabad7cc628364c24bcada79",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "â€¦",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

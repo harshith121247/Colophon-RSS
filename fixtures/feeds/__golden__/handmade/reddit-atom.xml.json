@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": "Placeholder",
+    "siteUrl": "https://www.reddit.example/r/placeholder/",
+    "description": "A subreddit about placeholders",
+    "lang": null,
+    "iconUrl": "https://www.redditstatic.example/icon.png/",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:t3_1abcde",
+        "guid": "t3_1abcde",
+        "url": "https://www.reddit.example/r/placeholder/comments/1abcde/is_this_a_placeholder/",
+        "canonicalUrl": "https://www.reddit.example/r/placeholder/comments/1abcde/is_this_a_placeholder/",
+        "title": "Is this a placeholder?",
+        "author": "/u/sample_user",
+        "publishedAt": "2026-06-01T09:58:00.000Z",
+        "updatedAt": "2026-06-01T09:58:00.000Z",
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "<!-- SC_OFF --><div class=\"md\"><p>Is this a placeholder?</p> </div><!-- SC_ON --> &#32; submitted by &#32; <a href=\"https://www.reddit.example/user/sample_user\"> /u/sample_user </a>",
+        "enclosures": [
+          {
+            "url": "https://b.thumbs.redditmedia.example/abc.jpg",
+            "mimeType": "image/*",
+            "lengthBytes": null,
+            "durationSeconds": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Podcasting 2.0 Namespace Example",
+    "siteUrl": "https://example.com/podcast",
+    "description": "This is a fake show that exists only as an example of the \"podcast\" namespace tag usage.",
+    "lang": "en-US",
+    "iconUrl": "https://example.com/images/pci_avatar-massive.jpg",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:https://example.com/ep0003",
+        "guid": "https://example.com/ep0003",
+        "url": "https://example.com/podcast/ep0003",
+        "canonicalUrl": "https://example.com/podcast/ep0003",
+        "title": "Episode 3 - The Future",
+        "author": "John Doe (john@example.com)",
+        "publishedAt": "2020-10-09T04:30:38.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "<p>A look into the future of podcasting and how we get to Podcasting 2.0!</p>",
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://example.com/file-03.mp3",
+            "mimeType": "audio/mpeg",
+            "lengthBytes": 43200000,
+            "durationSeconds": null
+          }
+        ]
+      },
+      {
+        "identityKey": "g:https://example.com/ep0002",
+        "guid": "https://example.com/ep0002",
+        "url": "https://example.com/podcast/ep0002",
+        "canonicalUrl": "https://example.com/podcast/ep0002",
+        "title": "Episode 2 - The Present",
+        "author": "John Doe (john@example.com)",
+        "publishedAt": "2020-10-08T04:30:38.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "<p>Where are we at now in the podcasting era. What are the current challenges?</p>",
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://example.com/file-02.mp3",
+            "mimeType": "audio/mpeg",
+            "lengthBytes": 43113000,
+            "durationSeconds": null
+          }
+        ]
+      },
+      {
+        "identityKey": "g:https://example.com/ep0001",
+        "guid": "https://example.com/ep0001",
+        "url": "https://example.com/podcast/ep0001",
+        "canonicalUrl": "https://example.com/podcast/ep0001",
+        "title": "Episode 1 - The Past",
+        "author": "John Doe (john@example.com)",
+        "publishedAt": "2020-10-07T04:30:38.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "<p>How did podcasting get started? What was it like in the beginning?</p>",
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://example.com/file-01.mp3",
+            "mimeType": "audio/mpeg",
+            "lengthBytes": 43111403,
+            "durationSeconds": null
+          }
+        ]
+      }
+    ]
+  }
+}

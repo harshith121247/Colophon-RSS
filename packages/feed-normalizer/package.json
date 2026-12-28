@@ -1,0 +1,27 @@
+{
+  "name": "@colophon/feed-normalizer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Parses RSS, Atom, and JSON Feed into one canonical entry schema.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@colophon/content": "workspace:*",
+    "@colophon/contracts": "workspace:*",
+    "dom-serializer": "3.2.0",
+    "domhandler": "6.0.1",
+    "entities": "8.1.0",
+    "htmlparser2": "12.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*",
+    "fast-check": "5.0.1"
+  }
+}

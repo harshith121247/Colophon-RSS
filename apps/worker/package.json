@@ -1,0 +1,38 @@
+{
+  "name": "@colophon/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BullMQ job consumers (fetch, process, extract, ai, maintenance).",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "build": "node ../../tooling/build-node-app.mjs",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "farm": "FARM_FEEDS=${FARM_FEEDS:-25000} FARM_HOURS=${FARM_HOURS:-24} FARM_VERBOSE=1 FARM_TIMEOUT_MS=7200000 vitest run src/farm/farm.int.test.ts --silent=false",
+    "reprocess": "tsx --env-file-if-exists=../../.env src/cli/reprocess.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1193.0",
+    "@colophon/config": "workspace:*",
+    "@colophon/content": "workspace:*",
+    "@colophon/contracts": "workspace:*",
+    "@colophon/core": "workspace:*",
+    "@colophon/db": "workspace:*",
+    "@colophon/extractor": "workspace:*",
+    "@colophon/feed-normalizer": "workspace:*",
+    "@colophon/fetcher": "workspace:*",
+    "@colophon/observability": "workspace:*",
+    "@colophon/rate-limit": "workspace:*",
+    "bullmq": "6.7.15",
+    "ioredis": "6.2.0",
+    "nodemailer": "10.6.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*",
+    "@types/nodemailer": "8.0.2",
+    "drizzle-orm": "0.45.4"
+  }
+}

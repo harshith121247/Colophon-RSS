@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:afeb50b09628513ad476fd2cdb68c1dd",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "<span style=\"height: 2px;\">Some text</span>",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "https://jsonfeed.org/version/1",
+  "title": "Sample's microblog",
+  "icon": "https://micro.example/avatar.jpg",
+  "home_page_url": "https://micro.example/",
+  "feed_url": "https://micro.example/feed.json",
+  "author": { "name": "Sample", "url": "https://micro.example/" },
+  "items": [
+    { "id": "https://micro.example/2026/06/01/090000.html", "content_html": "<p>A post with no title, as microblogs do.</p>", "date_published": "2026-06-01T09:00:00+00:00", "url": "https://micro.example/2026/06/01/090000.html" },
+    { "id": 42, "title": "Numeric id", "content_text": "Plain text body.", "date_published": "2026-05-31T09:00:00Z", "url": "https://micro.example/2026/05/31/numeric.html", "tags": ["x"] }
+  ]
+}

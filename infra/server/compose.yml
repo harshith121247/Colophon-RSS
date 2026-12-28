@@ -1,0 +1,303 @@
+# Colophon on a real server (ADR 0018, docs/server.md). Settings and secrets come from
+# `infra/server/.env`, written by `infra/server/setup.sh` and never committed.
+# Run it with `infra/server/colophon`, not by hand.
+#
+# Memory limits add up to about 10 GB, for the 12 GB of the free server: when something grows
+# too much, that one part is restarted and the rest keeps running.
+name: colophon
+
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 10m, max-file: '5' }
+
+x-app: &app
+  restart: unless-stopped
+  logging: *logs
+  # Nothing in these containers ever needs more rights than it starts with.
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  networks: [data, outside]
+
+x-build: &build
+  context: ../..
+  dockerfile: infra/docker/Dockerfile
+  target: node-runtime
+
+x-env: &env
+  NODE_ENV: production
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DATABASE_URL: postgres://colophon:${POSTGRES_PASSWORD:?}@postgres:5432/colophon
+  REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+
+x-storage: &storage
+  S3_ENDPOINT: http://seaweedfs:8333
+  S3_BUCKET: colophon
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?}
+  IMAGE_PROXY_KEYS: ${IMAGE_PROXY_KEYS:?}
+
+x-mail: &mail
+  APP_ORIGIN: https://${DOMAIN:?}
+  SMTP_URL: ${SMTP_URL:?}
+  MAIL_FROM: ${MAIL_FROM:?}
+  QUOTA_MAX_SUBSCRIPTIONS: ${QUOTA_MAX_SUBSCRIPTIONS:-300}
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg18
+    restart: unless-stopped
+    logging: *logs
+    mem_limit: 4g
+    shm_size: 512m
+    networks: [data]
+    environment:
+      POSTGRES_USER: colophon
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: colophon
+    # For 2 cores, 12 GB shared with everything else, and network-attached SSD storage.
+    command: >-
+      postgres
+      -c shared_buffers=2GB
+      -c effective_cache_size=5GB
+      -c work_mem=16MB
+      -c maintenance_work_mem=256MB
+      -c max_connections=60
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=100
+      -c wal_compression=on
+      -c max_wal_size=4GB
+      -c checkpoint_completion_target=0.9
+      -c autovacuum_vacuum_scale_factor=0.05
+      -c autovacuum_analyze_scale_factor=0.02
+      -c log_min_duration_statement=2000
+      -c log_parameter_max_length=0
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ../docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U colophon -d colophon']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  redis:
+    image: redis:8.12.2-alpine
+    restart: unless-stopped
+    logging: *logs
+    mem_limit: 768m
+    networks: [data]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?}
+    # Queues live here, so nothing may be thrown away when memory runs short, and it is
+    # written to disk every second.
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?}
+      - --appendonly
+      - 'yes'
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - noeviction
+    volumes: ['redisdata:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # Pictures and raw downloads. All of it can be fetched again, so it is not backed up.
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.58
+    restart: unless-stopped
+    logging: *logs
+    mem_limit: 1g
+    networks: [data]
+    command: >-
+      server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+      -volume.max=0 -master.volumeSizeLimitMB=1024
+    volumes: ['seaweeddata:/data']
+    configs: [{ source: seaweed, target: /etc/seaweedfs/s3.json }]
+
+  migrate:
+    build: { <<: *build, target: migrate }
+    image: colophon-migrate
+    restart: 'no'
+    logging: *logs
+    networks: [data]
+    environment: { <<: *env }
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *app
+    build: { <<: *build, args: { APP: api } }
+    image: colophon-api
+    mem_limit: 1g
+    environment:
+      <<: [*env, *storage, *mail]
+      NODE_OPTIONS: --max-old-space-size=768
+      PORT: '4000'
+      COOKIE_SECURE: 'true'
+      # Only Caddy can reach this container, and it sets the visitor's address itself.
+      TRUST_PROXY: 'true'
+      MAX_ACCOUNTS: ${MAX_ACCOUNTS:-300}
+      LIMIT_EMAILS_PER_DAY: ${LIMIT_EMAILS_PER_DAY:-450}
+      # "Continue with Google"; without both it isn't offered (docs/server.md).
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      seaweedfs: { condition: service_started }
+    healthcheck: &health
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  worker:
+    <<: *app
+    build: { <<: *build, args: { APP: worker } }
+    image: colophon-worker
+    mem_limit: 1536m
+    environment:
+      <<: [*env, *storage, *mail]
+      NODE_OPTIONS: --max-old-space-size=1152
+      OPS_PORT: '9101'
+      ALERT_EMAIL: ${OWNER_EMAIL:?}
+      FETCHER_CONTACT_URL: https://${DOMAIN:?}/terms#report
+      BACKUP_STATUS_FILE: /backups/status.json
+      # The server test in CI switches this off: tests stay off the internet.
+      KEEP_CATALOG_READY: ${KEEP_CATALOG_READY:-true}
+      ARTICLE_RETENTION_DAYS: ${ARTICLE_RETENTION_DAYS:-180}
+      # Two cores: leave room for people reading.
+      FETCH_CONCURRENCY: ${FETCH_CONCURRENCY:-20}
+      PROCESS_CONCURRENCY: '2'
+      CONTENT_CONCURRENCY: '2'
+      EXTRACT_CONCURRENCY: '4'
+    volumes: ['backups:/backups:ro']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      seaweedfs: { condition: service_started }
+    healthcheck:
+      <<: *health
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:9101/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+
+  scheduler:
+    <<: *app
+    build: { <<: *build, args: { APP: scheduler } }
+    image: colophon-scheduler
+    mem_limit: 384m
+    environment:
+      <<: *env
+      OPS_PORT: '9102'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      <<: *health
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:9102/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+
+  web:
+    <<: *app
+    build: { <<: *build, target: web-runtime }
+    image: colophon-web
+    mem_limit: 768m
+    networks: [outside]
+    environment:
+      APP_ORIGIN: https://${DOMAIN:?}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:?}
+      # Only whether to show the button; the key itself stays with the API.
+      GOOGLE_SIGN_IN: ${GOOGLE_CLIENT_SECRET:+yes}
+    healthcheck:
+      <<: *health
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/terms').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+
+  # Every night: a copy of the database, encrypted here, then sent somewhere else.
+  backup:
+    build: { context: backup }
+    image: colophon-backup
+    restart: unless-stopped
+    logging: *logs
+    mem_limit: 512m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [data, outside]
+    environment:
+      PGHOST: postgres
+      PGUSER: colophon
+      PGPASSWORD: ${POSTGRES_PASSWORD:?}
+      PGDATABASE: colophon
+      BACKUP_PUBLIC_KEY: ${BACKUP_PUBLIC_KEY:?}
+      BACKUP_BUCKET: ${BACKUP_BUCKET:-}
+      RCLONE_CONFIG_OFFSITE_TYPE: s3
+      RCLONE_CONFIG_OFFSITE_PROVIDER: Other
+      RCLONE_CONFIG_OFFSITE_ENDPOINT: ${BACKUP_ENDPOINT:-}
+      RCLONE_CONFIG_OFFSITE_REGION: ${BACKUP_REGION:-}
+      RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID: ${BACKUP_ACCESS_KEY_ID:-}
+      RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY: ${BACKUP_SECRET_ACCESS_KEY:-}
+      RCLONE_CONFIG_OFFSITE_NO_CHECK_BUCKET: 'true'
+    volumes: ['backups:/backups']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # The only part the internet can reach. It gets and renews the https certificate by itself.
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    logging: *logs
+    mem_limit: 256m
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ['no-new-privileges:true']
+    networks: [outside]
+    ports: ['80:80', '443:443', '443:443/udp']
+    environment:
+      DOMAIN: ${DOMAIN:?}
+      OWNER_EMAIL: ${OWNER_EMAIL:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_healthy }
+
+networks:
+  # The databases can't reach the internet, and Caddy can't reach them.
+  data: { internal: true }
+  outside: {}
+
+volumes:
+  pgdata:
+  redisdata:
+  seaweeddata:
+  caddydata:
+  backups:
+
+configs:
+  seaweed:
+    content: |
+      {"identities": [{"name": "colophon",
+        "credentials": [{"accessKey": "${S3_ACCESS_KEY_ID}", "secretKey": "${S3_SECRET_ACCESS_KEY}"}],
+        "actions": ["Admin", "Read", "Write", "List", "Tagging"]}]}

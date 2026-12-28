@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:a012ad7e451052668e854dc74f76e90c",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "<a href=\"http://www.example.com/\">�</a><a href=\"https://fixtures.colophon.test/third-party/feedparser/encoding/&#38;\"></a>",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

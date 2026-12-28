@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Café Placeholder – Notes",
+    "siteUrl": "http://cafe.example/",
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "u:http://cafe.example/creme",
+        "guid": null,
+        "url": "http://cafe.example/creme",
+        "canonicalUrl": "http://cafe.example/creme",
+        "title": "Crème brûlée & other “quotes”",
+        "author": null,
+        "publishedAt": "2026-06-01T06:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "Bare ampersand & a stray < sign",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

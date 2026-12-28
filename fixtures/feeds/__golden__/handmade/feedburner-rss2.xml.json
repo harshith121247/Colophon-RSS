@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Old Placeholder Blog",
+    "siteUrl": "http://old.example/",
+    "description": "Through FeedBurner since 2007",
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:tag:old.example,2007:post-1",
+        "guid": "tag:old.example,2007:post-1",
+        "url": "http://old.example/2008/06/archived.html",
+        "canonicalUrl": "http://old.example/2008/06/archived.html",
+        "title": "Archived placeholder",
+        "author": null,
+        "publishedAt": "2008-06-03T11:05:30.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "<p>Old text.</p><img src=\"http://feeds.feedburner.example/~r/OldPlaceholder/~4/abc\" height=\"1\" width=\"1\" alt>",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

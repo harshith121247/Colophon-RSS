@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:817cca5a9c4f477102a36735600d63b6",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Correct Value",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      },
+      {
+        "identityKey": "h:817cca5a9c4f477102a36735600d63b6",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Correct Value",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

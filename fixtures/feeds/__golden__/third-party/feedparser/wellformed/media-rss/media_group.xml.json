@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:af5df073c4e90fbe7f89a95d5d909ac7",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Example Atom",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "Test Description",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

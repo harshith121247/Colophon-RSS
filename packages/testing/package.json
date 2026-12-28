@@ -1,0 +1,27 @@
+{
+  "name": "@colophon/testing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared test utilities: fake clock, seeded RNG, Postgres/Redis helpers, feed fixture server.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "fixtures:serve": "tsx src/cli/serve-fixtures.ts"
+  },
+  "dependencies": {
+    "@colophon/contracts": "workspace:*",
+    "@testcontainers/postgresql": "12.2.3",
+    "@testcontainers/redis": "12.2.3",
+    "ioredis": "6.2.0",
+    "pg": "8.23.1",
+    "testcontainers": "12.2.3",
+    "vitest": "5.1.2"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

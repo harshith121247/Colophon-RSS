@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": "Comments on salmon-test: Test post",
+    "siteUrl": "http://salmon-test.blogspot.com/2009/10/test-post.html",
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:tag:blogger.com,1999:blog-893591374313312737.post-4788628857625737701",
+        "guid": "tag:blogger.com,1999:blog-893591374313312737.post-4788628857625737701",
+        "url": "http://salmon-test.blogspot.com/2009/10/test-post.html?showComment=1260320342544#c4788628857625737701",
+        "canonicalUrl": "http://salmon-test.blogspot.com/2009/10/test-post.html?showComment=1260320342544",
+        "title": "bloffo bliff by te...",
+        "author": "John",
+        "publishedAt": "2009-12-09T00:59:02.000Z",
+        "updatedAt": "2009-12-09T00:59:02.000Z",
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "bloffo bliff by <a href=\"http://example.org/profile/te...\" rel=\"nofollow\">te...</a>",
+        "enclosures": []
+      }
+    ]
+  }
+}

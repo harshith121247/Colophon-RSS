@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["tsconfig.base.json"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "typecheck": {
+      "outputs": []
+    },
+    "test": {
+      "outputs": [],
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "REDIS_URL",
+        "S3_TEST_ENDPOINT",
+        "SKIP_INTEGRATION",
+        "DOCKER_HOST",
+        "TESTCONTAINERS_*",
+        "PERF_TIMES",
+        "CI"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

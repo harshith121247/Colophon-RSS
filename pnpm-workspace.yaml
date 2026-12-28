@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+  - tooling
+
+# Install scripts run only for packages listed as true. Everything else has a pure-JS
+# fallback or ships its binary as an optional dependency.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  cpu-features: false
+  msgpackr-extract: false
+  protobufjs: false
+  ssh2: false
+
+# Fail `pnpm install` with a clear message when Node is older than `engines` allows
+# (Testcontainers needs Node 22.22+).
+engineStrict: true

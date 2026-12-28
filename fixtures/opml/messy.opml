@@ -1,0 +1,25 @@
+﻿<?xml version="1.0"?>
+<!DOCTYPE opml [ <!ENTITY boom "BOOMBOOMBOOMBOOM"> ]>
+<OPML version="2.0">
+<head><title>My   feeds &nbsp;</title></head>
+<body>
+  <outline TEXT="Lowercase attrs" XMLURL="https://lower.example.com/rss"/>
+  <outline text="Flat but foldered" xmlurl="https://flat.example.com/feed" category="/Science/Space,/Other"/>
+  <outline text="Site only" htmlUrl="https://siteonly.example.org/"/>
+  <outline text="Link type" type="link" url="https://linktype.example.org/"/>
+  <outline text="A">
+    <outline text="B">
+      <outline text="C">
+        <outline text="Deep feed" xmlUrl="https://deep.example.com/rss"/>
+      </outline>
+    </outline>
+  </outline>
+  <outline text="Entities &amp;boom; &#169; &eacute;" xmlUrl="https://entities.example.com/rss?a=1&amp;b=2"/>
+  <outline text="Duplicate" xmlUrl="https://lower.example.com/rss"/>
+  <outline text="Empty folder"></outline>
+  <outline text="Note without anything"/>
+  <outline text="   " xmlUrl="  https://untitled.example.com/feed  "/>
+  <outline text="Unclosed">
+    <outline text="Inside unclosed" xmlUrl="https://unclosed.example.com/rss">
+</body>
+</OPML>

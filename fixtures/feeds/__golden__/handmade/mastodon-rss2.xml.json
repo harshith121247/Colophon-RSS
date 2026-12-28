@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Sample Person",
+    "siteUrl": "https://social.example/@sample",
+    "description": "Public posts from @sample@social.example",
+    "lang": null,
+    "iconUrl": "https://files.social.example/avatars/original/sample.png",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:https://social.example/@sample/113000000000000001",
+        "guid": "https://social.example/@sample/113000000000000001",
+        "url": "https://social.example/@sample/113000000000000001",
+        "canonicalUrl": "https://social.example/@sample/113000000000000001",
+        "title": null,
+        "author": null,
+        "publishedAt": "2026-06-01T09:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "<p>Posts have no titles, only text. <a href=\"https://social.example/tags/placeholder\" class=\"mention hashtag\" rel=\"tag\">#<span>placeholder</span></a></p>",
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://files.social.example/media/original/photo.jpg",
+            "mimeType": "image/jpeg",
+            "lengthBytes": 51234,
+            "durationSeconds": null
+          }
+        ]
+      }
+    ]
+  }
+}

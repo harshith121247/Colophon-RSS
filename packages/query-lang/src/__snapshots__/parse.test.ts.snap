@@ -1,0 +1,55 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`printSearch > compiling > compiles every filter (snapshot) 1`] = `
+{
+  "params": [
+    "colophon_en",
+    "type safety",
+    "colophon_simple",
+    "type safety",
+    "colophon_en",
+    "rust",
+    "colophon_simple",
+    "rust",
+    "colophon_en",
+    "java",
+    "colophon_simple",
+    "java",
+    "0190a8e2-7b3c-7d4e-8f00-000000000001",
+    "Tech",
+    "0190a8e2-7b3c-7d4e-8f00-000000000001",
+    "Tech",
+    "0190a8e2-7b3c-7d4e-8f00-000000000001",
+    "Rust Weekly",
+    "Rust Weekly",
+    "0190a8e2-7b3c-7d4e-8f00-000000000001",
+    "later",
+    "%ada\\_100\\%%",
+    "%release%",
+    "pt",
+    "pt-%",
+    "example.com",
+    "%.example.com",
+    "2026-12-15T12:00:00.000Z",
+    "2026-12-01T00:00:00.000Z",
+  ],
+  "sql": "(e.search_vector @@ (phraseto_tsquery($1::regconfig, $2)
+    || phraseto_tsquery($3::regconfig, $4)) and e.search_vector @@ (phraseto_tsquery($5::regconfig, $6)
+    || phraseto_tsquery($7::regconfig, $8)) and not coalesce(e.search_vector @@ (phraseto_tsquery($9::regconfig, $10)
+    || phraseto_tsquery($11::regconfig, $12)), false) and s.folder_id in (
+        select f.id from folders f
+        where f.user_id = $13::uuid
+          and (lower(f.name) = lower($14)
+            or f.parent_id in (select p.id from folders p
+              where p.user_id = $15::uuid and lower(p.name) = lower($16)))) and s.id in (
+        select s2.id from subscriptions s2 join feeds f2 on f2.id = s2.feed_id
+        where s2.user_id = $17::uuid
+          and (lower(s2.custom_title) = lower($18) or lower(f2.title) = lower($19))) and exists (select 1 from entry_tags t join tags g on g.id = t.tag_id
+        where t.entry_id = e.id and t.user_id = $20::uuid and lower(g.name) = lower($21)) and not coalesce(u.read_override, s.id is null or e.id <= s.read_watermark_entry_id) and (coalesce(e.content_html, '') like '%<img %'
+            or coalesce(e.summary_html, '') like '%<img %'
+            or coalesce(e.extracted_html, '') like '%<img %'
+            or exists (select 1 from entry_enclosures x where x.entry_id = e.id
+              and x.mime_type like 'image/%')) and exists (select 1 from entry_enclosures x where x.entry_id = e.id
+            and coalesce(x.mime_type, '') not like 'image/%') and e.author ilike $22 and e.title ilike $23 and (lower(e.lang) = $24 or lower(e.lang) like $25) and (lower(substring(e.url from '^[A-Za-z][A-Za-z0-9+.-]*://(?:[^@/?#]*@)?([^/:?#]+)')) = $26 or lower(substring(e.url from '^[A-Za-z][A-Za-z0-9+.-]*://(?:[^@/?#]*@)?([^/:?#]+)')) like $27) and coalesce(e.published_at, e.ingested_at) >= $28::timestamptz and coalesce(e.published_at, e.ingested_at) < $29::timestamptz)",
+}
+`;

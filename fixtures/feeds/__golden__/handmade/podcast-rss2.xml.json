@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "The Placeholder Hour",
+    "siteUrl": "https://pod.example/",
+    "description": "Weekly talk about nothing.",
+    "lang": "en",
+    "iconUrl": "https://pod.example/art-3000.jpg",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:pod-ep-7-a1b2",
+        "guid": "pod-ep-7-a1b2",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Episode 7: Silence",
+        "author": null,
+        "publishedAt": "2026-05-28T11:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "Show notes, plain text &amp; short.",
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://media.pod.example/ep7.mp3?source=feed",
+            "mimeType": "audio/mpeg",
+            "lengthBytes": 48213456,
+            "durationSeconds": 3725
+          }
+        ]
+      },
+      {
+        "identityKey": "g:pod-ep-6-c3d4",
+        "guid": "pod-ep-6-c3d4",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Episode 6: Echoes",
+        "author": null,
+        "publishedAt": "2026-05-21T11:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "<p>Chapters:</p><ol><li>00:00 Intro</li></ol>",
+        "enclosures": [
+          {
+            "url": "https://media.pod.example/ep6.mp3",
+            "mimeType": "audio/mpeg",
+            "lengthBytes": 41000000,
+            "durationSeconds": 3483
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "code": "parse",
+    "reason": "not_a_feed",
+    "message": "Unrecognized document <CHANNEL>"
+  }
+}

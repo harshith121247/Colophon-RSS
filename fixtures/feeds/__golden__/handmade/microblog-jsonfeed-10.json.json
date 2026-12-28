@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "json",
+    "title": "Sample's microblog",
+    "siteUrl": "https://micro.example/",
+    "description": null,
+    "lang": null,
+    "iconUrl": "https://micro.example/avatar.jpg",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:https://micro.example/2026/06/01/090000.html",
+        "guid": "https://micro.example/2026/06/01/090000.html",
+        "url": "https://micro.example/2026/06/01/090000.html",
+        "canonicalUrl": "https://micro.example/2026/06/01/090000.html",
+        "title": null,
+        "author": "Sample",
+        "publishedAt": "2026-06-01T09:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "<p>A post with no title, as microblogs do.</p>",
+        "enclosures": []
+      },
+      {
+        "identityKey": "g:42",
+        "guid": "42",
+        "url": "https://micro.example/2026/05/31/numeric.html",
+        "canonicalUrl": "https://micro.example/2026/05/31/numeric.html",
+        "title": "Numeric id",
+        "author": "Sample",
+        "publishedAt": "2026-05-31T09:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "<p>Plain text body.</p>",
+        "enclosures": []
+      }
+    ]
+  }
+}

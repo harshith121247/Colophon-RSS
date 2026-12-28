@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:webfeeds="http://webfeeds.org/rss/1.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Sample Person</title>
+    <description>Public posts from @sample@social.example</description>
+    <link>https://social.example/@sample</link>
+    <image><url>https://files.social.example/avatars/original/sample.png</url><title>Sample Person</title><link>https://social.example/@sample</link></image>
+    <lastBuildDate>Mon, 01 Jun 2026 09:00:00 +0000</lastBuildDate>
+    <webfeeds:icon>https://files.social.example/avatars/original/sample.png</webfeeds:icon>
+    <generator>Mastodon v4.5.0</generator>
+    <item>
+      <guid isPermaLink="true">https://social.example/@sample/113000000000000001</guid>
+      <link>https://social.example/@sample/113000000000000001</link>
+      <pubDate>Mon, 01 Jun 2026 09:00:00 +0000</pubDate>
+      <description>&lt;p&gt;Posts have no titles, only text. &lt;a href="https://social.example/tags/placeholder" class="mention hashtag" rel="tag"&gt;#&lt;span&gt;placeholder&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      <media:content url="https://files.social.example/media/original/photo.jpg" type="image/jpeg" fileSize="51234" medium="image">
+        <media:rating scheme="urn:simple">nonadult</media:rating>
+        <media:description type="plain">A placeholder photo</media:description>
+      </media:content>
+      <category>placeholder</category>
+    </item>
+  </channel>
+</rss>

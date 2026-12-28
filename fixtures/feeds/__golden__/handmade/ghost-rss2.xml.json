@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Placeholder Studio",
+    "siteUrl": "https://studio.example/",
+    "description": "Thoughts on placeholders.",
+    "lang": null,
+    "iconUrl": "https://studio.example/favicon.png",
+    "updatePeriodSeconds": 3600,
+    "entries": [
+      {
+        "identityKey": "g:6650a1b2c3d4e5f6a7b8c9d0",
+        "guid": "6650a1b2c3d4e5f6a7b8c9d0",
+        "url": "https://studio.example/designing-with-nothing/",
+        "canonicalUrl": "https://studio.example/designing-with-nothing/",
+        "title": "Designing with nothing",
+        "author": "Sample Designer",
+        "publishedAt": "2026-06-01T05:45:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "A short excerpt.",
+        "contentHtml": "<img src=\"https://studio.example/content/images/2026/06/cover.jpg\" alt=\"Designing with nothing\"><p>Lorem ipsum.</p>",
+        "enclosures": [
+          {
+            "url": "https://studio.example/content/images/2026/06/cover.jpg",
+            "mimeType": "image/*",
+            "lengthBytes": null,
+            "durationSeconds": null
+          }
+        ]
+      }
+    ]
+  }
+}

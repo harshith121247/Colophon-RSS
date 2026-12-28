@@ -1,0 +1,28 @@
+{
+  "name": "@colophon/scheduler",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claims due feeds from Postgres and enqueues fetch jobs (singleton-safe).",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "build": "node ../../tooling/build-node-app.mjs",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@colophon/config": "workspace:*",
+    "@colophon/contracts": "workspace:*",
+    "@colophon/core": "workspace:*",
+    "@colophon/db": "workspace:*",
+    "@colophon/observability": "workspace:*",
+    "bullmq": "6.7.15",
+    "ioredis": "6.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*",
+    "drizzle-orm": "0.45.4"
+  }
+}

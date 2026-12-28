@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+  <head>
+    <title>Subscriptions from Inoreader [https://www.inoreader.com]</title>
+  </head>
+  <body>
+    <outline text="News" title="News">
+      <outline text="World Desk" title="World Desk" type="rss" xmlUrl="https://world.example.com/rss" htmlUrl="https://world.example.com"/>
+    </outline>
+    <outline text="Personal blog" title="Personal blog" type="rss" xmlUrl="https://me.example.dev/index.xml" htmlUrl="https://me.example.dev/"/>
+    <outline text="Changelog" title="Changelog" type="rss" xmlUrl="https://changelog.example.io/feed.json" htmlUrl="https://changelog.example.io"/>
+  </body>
+</opml>

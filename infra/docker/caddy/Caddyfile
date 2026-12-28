@@ -1,0 +1,19 @@
+# Reverse proxy (CLAUDE.md §3): /api/* → API, everything else → web.
+# Upstreams default to the full-stack compose services; compose.dev.yml points them at
+# apps running on the host. TLS is configured for production in Phase 10.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM:api:4000}
+	}
+
+	handle {
+		reverse_proxy {$WEB_UPSTREAM:web:3000}
+	}
+}

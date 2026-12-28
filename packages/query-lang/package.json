@@ -1,0 +1,21 @@
+{
+  "name": "@colophon/query-lang",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Query language: lexer, parser, AST, validator, SQL compiler.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*",
+    "fast-check": "5.0.1"
+  }
+}

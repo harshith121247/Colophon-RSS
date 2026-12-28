@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Stories by Sample Person on Medium",
+    "siteUrl": "https://medium.com/@sample?source=rss-1a2b3c------2",
+    "description": "Stories by Sample Person on Medium",
+    "lang": null,
+    "iconUrl": "https://cdn-images.example/fit/c/150/150/avatar.png",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:https://medium.com/p/9f8e7d6c5b4a",
+        "guid": "https://medium.com/p/9f8e7d6c5b4a",
+        "url": "https://medium.com/@sample/ten-placeholder-lessons-9f8e7d6c5b4a?source=rss-1a2b3c------2",
+        "canonicalUrl": "https://medium.com/@sample/ten-placeholder-lessons-9f8e7d6c5b4a?source=rss-1a2b3c------2",
+        "title": "Ten placeholder lessons",
+        "author": "Sample Person",
+        "publishedAt": "2026-05-31T15:20:11.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": "<h3>Ten placeholder lessons</h3><p>Lorem ipsum.</p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=9f8e7d6c5b4a\" width=\"1\" height=\"1\" alt>",
+        "enclosures": []
+      }
+    ]
+  }
+}

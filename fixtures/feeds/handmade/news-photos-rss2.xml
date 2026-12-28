@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Photos beside the text, as large news sites send them: many sizes, thumbnails, portraits. -->
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Daily Example</title>
+    <link>https://news.example/</link>
+    <item>
+      <guid>many-sizes</guid>
+      <title>One photo in several sizes</title>
+      <media:content width="140" url="https://img.example/a-140.jpg"/>
+      <media:content width="1900" url="https://img.example/a-1900.jpg"/>
+      <media:content width="460" url="https://img.example/a-460.jpg"/>
+    </item>
+    <item>
+      <guid>thumbnail</guid>
+      <title>Only a thumbnail</title>
+      <media:thumbnail width="240" height="135" url="https://img.example/b.jpg"/>
+    </item>
+    <item>
+      <guid>portrait</guid>
+      <title>The author’s portrait is not the article’s photo</title>
+      <media:content medium="image" url="https://1.gravatar.com/avatar/abc?s=96"/>
+      <media:thumbnail width="30" height="30" url="https://avatars.example/u/1"/>
+    </item>
+    <item>
+      <guid>video</guid>
+      <title>A video with its still</title>
+      <media:content medium="video" type="video/mp4" duration="61" url="https://img.example/c.mp4">
+        <media:thumbnail url="https://img.example/c.jpg"/>
+      </media:content>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Delicious/wearehugh",
+    "siteUrl": "http://delicious.com/wearehugh",
+    "description": "bookmarks posted by wearehugh",
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:http://delicious.com/url/174603f9d836a1aafac49e28ace1c19e#wearehugh",
+        "guid": "http://delicious.com/url/174603f9d836a1aafac49e28ace1c19e#wearehugh",
+        "url": "http://www.kylev.com/2005/03/29/rsync-and-vfat/",
+        "canonicalUrl": "http://www.kylev.com/2005/03/29/rsync-and-vfat/",
+        "title": "rsync and vfat | Geek at Play",
+        "author": "wearehugh",
+        "publishedAt": "2009-12-25T03:30:22.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

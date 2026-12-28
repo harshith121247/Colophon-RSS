@@ -1,0 +1,36 @@
+# The public door: https only, /api/* to the API, everything else to the website.
+{
+	admin off
+	email {$OWNER_EMAIL}
+	servers {
+		# Slow or stuck visitors don't hold a connection forever. Answers have no limit:
+		# live updates stay open on purpose.
+		timeouts {
+			read_header 10s
+			read_body 60s
+			idle 2m
+		}
+	}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		# Browsers remember for a year to come only over https.
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# Nothing here takes more than an import file.
+	request_body {
+		max_size 5MB
+	}
+
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

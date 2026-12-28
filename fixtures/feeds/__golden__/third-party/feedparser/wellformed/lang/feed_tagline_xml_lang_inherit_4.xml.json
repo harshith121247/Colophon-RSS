@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": null,
+    "description": "Example test",
+    "lang": "en",
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rdf",
+    "title": null,
+    "siteUrl": null,
+    "description": "Example description",
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": []
+  }
+}

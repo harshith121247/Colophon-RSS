@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Placeholder Garden Notes",
+    "siteUrl": "https://garden.example/",
+    "description": "Notes about an imaginary garden",
+    "lang": "en-US",
+    "iconUrl": "https://garden.example/wp-content/uploads/2026/01/cropped-icon-32x32.png",
+    "updatePeriodSeconds": 3600,
+    "entries": [
+      {
+        "identityKey": "g:https://garden.example/?p=1042",
+        "guid": "https://garden.example/?p=1042",
+        "url": "https://garden.example/2026/06/tomatoes-basil/",
+        "canonicalUrl": "https://garden.example/2026/06/tomatoes-basil/",
+        "title": "Tomatoes & Basil: A Placeholder Story",
+        "author": "Sample Author",
+        "publishedAt": "2026-06-01T07:12:44.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "Lorem ipsum dolor sit amet, consectetur adipiscing elit [&#8230;]",
+        "contentHtml": "<p>Lorem ipsum <strong>dolor</strong> sit amet.</p>\n<figure class=\"wp-block-image\"><img src=\"https://garden.example/wp-content/uploads/2026/06/tomato.jpg\" alt></figure>\n<p>Consectetur adipiscing elit.</p>",
+        "enclosures": []
+      },
+      {
+        "identityKey": "g:https://garden.example/?p=1040",
+        "guid": "https://garden.example/?p=1040",
+        "url": "https://garden.example/2026/05/second/?utm_source=rss&utm_medium=rss",
+        "canonicalUrl": "https://garden.example/2026/05/second/",
+        "title": "Second Post",
+        "author": "Sample Author",
+        "publishedAt": "2026-05-29T18:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "Short teaser.",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

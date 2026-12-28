@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Posts on Placeholder Notes",
+    "siteUrl": "https://notes.example/posts/",
+    "description": "Recent content in Posts on Placeholder Notes",
+    "lang": "en-gb",
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:https://notes.example/posts/relative-links/",
+        "guid": "https://notes.example/posts/relative-links/",
+        "url": "https://notes.example/posts/relative-links/",
+        "canonicalUrl": "https://notes.example/posts/relative-links/",
+        "title": "Relative links and no content element",
+        "author": null,
+        "publishedAt": "2026-05-30T00:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "<p>See <a href=\"https://notes.example/posts/other/\">the other post</a> and <img src=\"https://notes.example/posts/relative-links/images/a.png\">.</p>",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

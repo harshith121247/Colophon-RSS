@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "RSS Tests - RSS2.0 no NS localName clash",
+    "siteUrl": "http://www.pocketsoap.com/rssTests/rss2.0noNSwithModulesLocalNameClash.xml",
+    "description": "A set of test RSS files for examining the state of extension support in RSS aggregators",
+    "lang": "en-gb",
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "u:http://www.pocketsoap.com/weblog/rssTests/rss2.0noNSwithModulesLocalNameClash.xml",
+        "guid": null,
+        "url": "http://www.pocketsoap.com/weblog/rssTests/rss2.0noNSwithModulesLocalNameClash.xml#1",
+        "canonicalUrl": "http://www.pocketsoap.com/weblog/rssTests/rss2.0noNSwithModulesLocalNameClash.xml",
+        "title": "Test Item - RSS2.0 no NS localName clash",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "correct description",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

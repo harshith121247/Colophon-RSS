@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": "https://fixtures.colophon.test/third-party/feedparser/wellformed/http/absolute",
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": []
+  }
+}

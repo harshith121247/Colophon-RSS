@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "BOM and control chars",
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:ctrl-1",
+        "guid": "ctrl-1",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Tab here and a vertical tab",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "Text",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

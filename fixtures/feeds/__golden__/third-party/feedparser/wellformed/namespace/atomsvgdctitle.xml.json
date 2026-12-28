@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:861d2173f60568e88ad921a0daf76809",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": "<p>Before</p>\n        <svg>\n          <metadata>\n            <RDF>\n              <Work rdf:about=\"\">\n                <title>Christmas Tree</title>\n                <description></description>\n                <creator>\n                  <Agent>\n                    <title>Aaron Spike</title>\n                  </Agent>\n                </creator>\n              </Work>\n              <License rdf:about=\"http://web.resource.org/cc/PublicDomain\">\n                <permits rdf:resource=\"http://web.resource.org/cc/Reproduction\"></permits>\n                <permits rdf:resource=\"http://web.resource.org/cc/Distribution\"></permits>\n                <permits rdf:resource=\"http://web.resource.org/cc/DerivativeWorks\"></permits>\n              </License>\n            </RDF>\n          </metadata>\n        </svg>\n        <p>After</p>",
+        "enclosures": []
+      }
+    ]
+  }
+}

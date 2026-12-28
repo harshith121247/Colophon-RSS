@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rdf",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "u:http://example.com/1",
+        "guid": null,
+        "url": "http://example.com/1",
+        "canonicalUrl": "http://example.com/1",
+        "title": "crashes here",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

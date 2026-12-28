@@ -1,0 +1,25 @@
+{
+  "name": "@colophon/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Domain logic: subscriptions, read state, events and undo, editions, sessions.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "perf:search": "PERF_ENTRIES=${PERF_ENTRIES:-5000000} PERF_FEEDS=${PERF_FEEDS:-25000} PERF_USERS=${PERF_USERS:-500} PERF_TIMEOUT_MS=${PERF_TIMEOUT_MS:-7200000} vitest run src/perf/search-perf.int.test.ts --silent=false"
+  },
+  "dependencies": {
+    "@colophon/contracts": "workspace:*",
+    "@colophon/db": "workspace:*",
+    "@colophon/query-lang": "workspace:*",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*",
+    "fast-check": "5.0.1"
+  }
+}

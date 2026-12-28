@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "Daily Example",
+    "siteUrl": "https://news.example/",
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:many-sizes",
+        "guid": "many-sizes",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "One photo in several sizes",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://img.example/a-1900.jpg",
+            "mimeType": "image/*",
+            "lengthBytes": null,
+            "durationSeconds": null
+          }
+        ]
+      },
+      {
+        "identityKey": "g:thumbnail",
+        "guid": "thumbnail",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "Only a thumbnail",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://img.example/b.jpg",
+            "mimeType": "image/*",
+            "lengthBytes": null,
+            "durationSeconds": null
+          }
+        ]
+      },
+      {
+        "identityKey": "g:portrait",
+        "guid": "portrait",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "The author’s portrait is not the article’s photo",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": []
+      },
+      {
+        "identityKey": "g:video",
+        "guid": "video",
+        "url": null,
+        "canonicalUrl": null,
+        "title": "A video with its still",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": null,
+        "contentHtml": null,
+        "enclosures": [
+          {
+            "url": "https://img.example/c.mp4",
+            "mimeType": "video/mp4",
+            "lengthBytes": null,
+            "durationSeconds": 61
+          },
+          {
+            "url": "https://img.example/c.jpg",
+            "mimeType": "image/*",
+            "lengthBytes": null,
+            "durationSeconds": null
+          }
+        ]
+      }
+    ]
+  }
+}

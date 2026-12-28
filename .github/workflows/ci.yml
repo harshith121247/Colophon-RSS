@@ -1,0 +1,171 @@
+# Runs on every push and pull request: `pnpm check` with real Testcontainers, a secret scan,
+# both Docker stacks end to end, and (on main, or started by hand) the 25k-feed farm and the
+# 5M-article search speed test. Changes to documents alone run nothing: the free plan's minutes
+# are limited. `pnpm ci:local` runs the same on your own computer (tooling/ci/local.sh).
+name: CI
+
+on:
+  push:
+    paths-ignore: ['**/*.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**/*.md']
+  # Actions → CI → Run workflow: everything, the two long tests included.
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  PNPM_VERSION: 12.29.0
+
+jobs:
+  check:
+    name: Typecheck, lint, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ env.PNPM_VERSION }}
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      # Docker is available on GitHub runners, so integration tests use Testcontainers.
+      # The small speed test inside still fails on extra database work; only its clock is
+      # informative here, as in the 5M job below.
+      # Two packages at a time: each starts several workers, and more than that starves the
+      # runner's four cores until quick tests time out.
+      - run: pnpm test --concurrency=2
+        env:
+          PERF_TIMES: report
+      - run: pnpm build
+
+  browser:
+    name: Browser tests (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ env.PNPM_VERSION }}
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @colophon/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: Keep the recording of a failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-test-report
+          path: apps/web/playwright-report
+          retention-days: 7
+
+  farm:
+    # Phase 3 exit criterion: 25,000 simulated feeds for 24 simulated hours with no missed
+    # deadline and no per-site allowance exceeded. Long, so only on main or by hand.
+    name: Feed farm (25k feeds × 24 h)
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ env.PNPM_VERSION }}
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm farm
+
+  search-speed:
+    # Phase 7 exit criterion: search, lists and sidebar counts within the approved targets on
+    # 5,000,000 articles (25,000 feeds, 500 readers). Long, so only on main or by hand.
+    name: Search speed (5M articles)
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ env.PNPM_VERSION }}
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      # Fails when requests read more database pages than budgeted. Times are only reported:
+      # shared runners vary twofold on identical code. Phase 10 checks them on the real server.
+      - run: pnpm perf:search
+        env:
+          PERF_TIMES: report
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+      - name: Scan full git history
+        run: gitleaks git --redact --verbose --no-banner
+
+  stack:
+    name: Docker stack smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - run: tooling/ci/stack.sh
+
+  server:
+    # The stack that really runs on the server (infra/server), with https, made-up secrets, a
+    # backup, and that backup opened again with its key.
+    name: Server setup, backup and restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - run: tooling/ci/server.sh

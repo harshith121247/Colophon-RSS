@@ -1,0 +1,25 @@
+{
+  "name": "@colophon/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HTML sanitizer, tracker stripping, link de-cloaking, link-graph extraction, image URL signing.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./urls": "./src/urls.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "dompurify": "3.5.2",
+    "jsdom": "31.3.0",
+    "tldts": "7.6.9"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*",
+    "@types/jsdom": "30.0.0",
+    "fast-check": "5.0.1"
+  }
+}

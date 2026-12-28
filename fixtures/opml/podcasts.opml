@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="1.0">
+  <head><title>Podcast subscriptions</title></head>
+  <body>
+    <outline text="feeds">
+      <outline type="rss" text="The Example Show" url="https://podcast.example.fm/show.xml"/>
+      <outline type="rss" text="Night Radio" url="https://radio.example.fm/feed"/>
+    </outline>
+  </body>
+</opml>

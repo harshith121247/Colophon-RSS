@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "u:http://purl.org/rss/2.0/?item",
+        "guid": null,
+        "url": "http://purl.org/rss/2.0/?item",
+        "canonicalUrl": "http://purl.org/rss/2.0/?item",
+        "title": "Foo",
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "This is a £“test.”",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

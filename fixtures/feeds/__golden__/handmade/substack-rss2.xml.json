@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "The Placeholder Letter",
+    "siteUrl": "https://placeholder.substack.com/",
+    "description": "A newsletter about nothing in particular.",
+    "lang": "en",
+    "iconUrl": "https://substackcdn.example/image/fetch/w_256/logo.png",
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "g:https://placeholder.substack.com/p/issue-42",
+        "guid": "https://placeholder.substack.com/p/issue-42",
+        "url": "https://placeholder.substack.com/p/issue-42",
+        "canonicalUrl": "https://placeholder.substack.com/p/issue-42",
+        "title": "Issue #42: On waiting",
+        "author": "Sample Writer",
+        "publishedAt": "2026-06-01T09:30:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "Why the bus is always late, a placeholder.",
+        "contentHtml": "<div class=\"captioned-image-container\"><figure><img src=\"https://substackcdn.example/header.jpeg\"></figure></div><p>Lorem ipsum dolor sit amet.</p><p class=\"button-wrapper\"><a class=\"button primary\" href=\"https://placeholder.substack.com/subscribe?\"><span>Subscribe now</span></a></p>",
+        "enclosures": [
+          {
+            "url": "https://substackcdn.example/image/fetch/w_1456/header.jpeg",
+            "mimeType": "image/jpeg",
+            "lengthBytes": null,
+            "durationSeconds": null
+          }
+        ]
+      }
+    ]
+  }
+}

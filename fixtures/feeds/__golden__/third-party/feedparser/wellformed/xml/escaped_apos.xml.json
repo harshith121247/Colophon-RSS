@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "it's correct",
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": []
+  }
+}

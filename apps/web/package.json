@@ -1,0 +1,34 @@
+{
+  "name": "@colophon/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Next.js reader UI (PWA-capable).",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "next build && playwright test"
+  },
+  "dependencies": {
+    "@colophon/contracts": "workspace:*",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@tanstack/react-query": "5.108.9",
+    "@tanstack/react-virtual": "3.15.4",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0"
+  }
+}

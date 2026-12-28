@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "atom",
+    "title": "Iñtërnâtiônàlizætiøn",
+    "siteUrl": "http://example.com/",
+    "description": "If your parser thinks this is well-formed, it's right.",
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": []
+  }
+}

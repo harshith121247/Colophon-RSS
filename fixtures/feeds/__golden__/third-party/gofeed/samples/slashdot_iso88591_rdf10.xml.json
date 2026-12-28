@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rdf",
+    "title": "Slashdot",
+    "siteUrl": "https://slashdot.org/",
+    "description": "News for nerds, stuff that matters",
+    "lang": "en-us",
+    "iconUrl": null,
+    "updatePeriodSeconds": 3600,
+    "entries": [
+      {
+        "identityKey": "u:https://games.slashdot.org/story/26/12/05/0525246/gamestops-game-informer-vault-auction-hits-ebays-100-million-limit",
+        "guid": null,
+        "url": "https://games.slashdot.org/story/26/12/05/0525246/gamestops-game-informer-vault-auction-hits-ebays-100-million-limit?utm_source=rss1.0mainlinkanon&utm_medium=feed",
+        "canonicalUrl": "https://games.slashdot.org/story/26/12/05/0525246/gamestops-game-informer-vault-auction-hits-ebays-100-million-limit",
+        "title": "GameStop's Game Informer Vault Auction Hits eBay's $100 Million Limit",
+        "author": "BeauHD",
+        "publishedAt": "2026-12-05T07:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "eBay has pulled the plug on GameStop's auction of more than 14,000 video games and collectibles amassed over Game Informer's 33-year run after bidding reached the platform's $100 million limit. \"We have been vetting the listing and bidders, and have determined to take the listing down due to [a] policy violation,\" a spokesperson for eBay told Bloomberg. Kotaku reports: The company reportedly reached out to GameStop once the bidding had hit a certain dollar threshold to move the collection over to a different process reserved for higher-value auctions, but the meme-stock gaming retailer refused. The Game Informer Vault had reached the highest value of any auction on eBay, and it's not immediately clear what policy was violated. Some observers have suggested that phony bids were submitted in order to drive up the price. The listing, with over 14,000 items included in the collection, was also made using a public Google spreadsheet with limited details or descriptions. The feud between GameStop and eBay dates back to the spring, when eBay rejected GameStop CEO Ryan Cohen's acquisition bid. Caught in the middle is the Game Informer Vault, a collection of thousands of vintage games, marketing materials, and rare artifacts spanning roughly 30 years of video game history that GameStop retained after shuttering the magazine in 2024.<p></p><div class=\"share_submission\" style=\"position:relative;\">\n<a class=\"slashpop\" href=\"http://twitter.com/home?status=GameStop's+Game+Informer+Vault+Auction+Hits+eBay's+%24100+Million+Limit%3A+https%3A%2F%2Fgames.slashdot.org%2Fstory%2F26%2F12%2F05%2F0525246%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter\"><img src=\"https://a.fsdn.com/sd/twitter_icon_large.png\"></a>\n<a class=\"slashpop\" href=\"http://www.facebook.com/sharer.php?u=https%3A%2F%2Fgames.slashdot.org%2Fstory%2F26%2F12%2F05%2F0525246%2Fgamestops-game-informer-vault-auction-hits-ebays-100-million-limit%3Futm_source%3Dslashdot%26utm_medium%3Dfacebook\"><img src=\"https://a.fsdn.com/sd/facebook_icon_large.png\"></a>\n\n\n\n</div><p></p><p><a href=\"https://games.slashdot.org/story/26/12/05/0525246/gamestops-game-informer-vault-auction-hits-ebays-100-million-limit?utm_source=rss1.0moreanon&amp;utm_medium=feed\">Read more of this story</a> at Slashdot.</p><iframe src=\"https://slashdot.org/slashdot-it.pl?op=discuss&amp;id=24169233&amp;smallembed=1\" style=\"height: 300px; width: 100%; border: none;\"></iframe>",
+        "contentHtml": null,
+        "enclosures": []
+      },
+      {
+        "identityKey": "u:https://yro.slashdot.org/story/26/12/04/2340251/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent",
+        "guid": null,
+        "url": "https://yro.slashdot.org/story/26/12/04/2340251/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent?utm_source=rss1.0mainlinkanon&utm_medium=feed",
+        "canonicalUrl": "https://yro.slashdot.org/story/26/12/04/2340251/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent",
+        "title": "California To Chatbot-Weary Customers: Starting In 2027, You Can Demand a Human Agent",
+        "author": "BeauHD",
+        "publishedAt": "2026-12-05T03:30:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "An anonymous reader quotes a report from Ars Technica: Starting January 1, 2027, Californians will have the right to speak to a real, live, actual, embodied, human customer service agent. The request must be met within 15 minutes of requesting a human or it can be scheduled within one business day. The new law, which only applies to large companies -- defined as those that take in at least $500 million in annual revenue -- allows residents of the Golden State to bypass AI-only chatbots. Additionally, the law says businesses operating in California may not \"represent that a customer service chatbot is a human,\" and chatbots must provide \"a clear and conspicuous disclosure that the customer service chatbot is artificially generated.\" [...] The Right to Human Customer Service Act, formally known as Assembly Bill 1609, also authorizes local prosecutors to enforce the law by imposing a penalty of up to $5,000 for an initial violation and $10,000 more for each subsequent violation. The bill was signed into law in late September by outgoing Gov. Gavin Newsom and authored by Assemblymember Rick Chavez Zbur. \"I gotta tell you, this is probably the most popular bill that I had last cycle!\" said Zbur. \"All you have to do is talk about customer service platforms, any workplace, any party -- and everyone will have complaints about the inability to have simple needs resolved through customer service platforms.\"<p></p><div class=\"share_submission\" style=\"position:relative;\">\n<a class=\"slashpop\" href=\"http://twitter.com/home?status=California+To+Chatbot-Weary+Customers%3A+Starting+In+2027%2C+You+Can+Demand+a+Human+Agent%3A+https%3A%2F%2Fyro.slashdot.org%2Fstory%2F26%2F12%2F04%2F2340251%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter\"><img src=\"https://a.fsdn.com/sd/twitter_icon_large.png\"></a>\n<a class=\"slashpop\" href=\"http://www.facebook.com/sharer.php?u=https%3A%2F%2Fyro.slashdot.org%2Fstory%2F26%2F12%2F04%2F2340251%2Fcalifornia-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent%3Futm_source%3Dslashdot%26utm_medium%3Dfacebook\"><img src=\"https://a.fsdn.com/sd/facebook_icon_large.png\"></a>\n\n\n\n</div><p></p><p><a href=\"https://yro.slashdot.org/story/26/12/04/2340251/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent?utm_source=rss1.0moreanon&amp;utm_medium=feed\">Read more of this story</a> at Slashdot.</p><iframe src=\"https://slashdot.org/slashdot-it.pl?op=discuss&amp;id=24169039&amp;smallembed=1\" style=\"height: 300px; width: 100%; border: none;\"></iframe>",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

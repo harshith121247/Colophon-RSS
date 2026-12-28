@@ -1,0 +1,22 @@
+{
+  "name": "@colophon/fetcher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Safe outbound HTTP client: SSRF guard, conditional GET, redirects, limits.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@colophon/contracts": "workspace:*",
+    "tldts": "7.6.9"
+  },
+  "devDependencies": {
+    "@colophon/testing": "workspace:*"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@colophon/observability",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Structured logging, Prometheus metrics, OpenTelemetry tracing, and the ops server.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
+    "@opentelemetry/resources": "3.2.0",
+    "@opentelemetry/sdk-node": "0.303.0",
+    "@opentelemetry/semantic-conventions": "1.45.0",
+    "pino": "10.4.0",
+    "@prometheus-io/client": "0.16.1"
+  }
+}

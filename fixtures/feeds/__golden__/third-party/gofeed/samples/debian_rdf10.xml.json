@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rdf",
+    "title": "Debian News",
+    "siteUrl": "https://www.debian.org/News/",
+    "description": "Debian Latest News",
+    "lang": "en",
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "u:https://www.debian.org/News/2026/20261121",
+        "guid": null,
+        "url": "https://www.debian.org/News/2026/20261121",
+        "canonicalUrl": "https://www.debian.org/News/2026/20261121",
+        "title": "Updated Debian 13: 13.8 released",
+        "author": null,
+        "publishedAt": "2026-11-21T00:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "The Debian project is pleased to announce the eighth update of its\nstable distribution Debian 13 (codename <q>trixie</q>).\nThis point release mainly adds corrections for security issues,\nalong with a few adjustments for serious problems. Security advisories\nhave already been published separately and are referenced where available.",
+        "contentHtml": null,
+        "enclosures": []
+      },
+      {
+        "identityKey": "u:https://www.debian.org/News/2026/20260912",
+        "guid": null,
+        "url": "https://www.debian.org/News/2026/20260912",
+        "canonicalUrl": "https://www.debian.org/News/2026/20260912",
+        "title": "Updated Debian 13: 13.7 released",
+        "author": null,
+        "publishedAt": "2026-09-12T00:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "The Debian project is pleased to announce the seventh update of its\nstable distribution Debian 13 (codename <q>trixie</q>).\nThis point release mainly adds corrections for security issues,\nalong with a few adjustments for serious problems. Security advisories\nhave already been published separately and are referenced where available.",
+        "contentHtml": null,
+        "enclosures": []
+      },
+      {
+        "identityKey": "u:https://www.debian.org/News/2026/20260831",
+        "guid": null,
+        "url": "https://www.debian.org/News/2026/20260831",
+        "canonicalUrl": "https://www.debian.org/News/2026/20260831",
+        "title": "Debian 11 Long Term Support reaches end-of-life",
+        "author": null,
+        "publishedAt": "2026-08-31T00:00:00.000Z",
+        "updatedAt": null,
+        "publishedAtEstimated": false,
+        "summaryHtml": "The Debian Long Term Support (LTS) Team hereby announces that Debian 11\n<q>bullseye</q> support has reached its end-of-life today, 31 August 2026,\nfive years after its initial release on 14 August 2021.",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}

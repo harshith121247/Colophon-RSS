@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": "testing Τ entity",
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": []
+  }
+}

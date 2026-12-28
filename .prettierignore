@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+**/dist
+**/.next
+**/coverage
+**/.turbo
+**/next-env.d.ts
+packages/db/migrations
+
+# Feed fixtures and their golden results are byte-exact test data
+fixtures/feeds
+fixtures/xss

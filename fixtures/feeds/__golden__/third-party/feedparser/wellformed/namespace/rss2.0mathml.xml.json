@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "feed": {
+    "format": "rss",
+    "title": null,
+    "siteUrl": null,
+    "description": null,
+    "lang": null,
+    "iconUrl": null,
+    "updatePeriodSeconds": null,
+    "entries": [
+      {
+        "identityKey": "h:925d1caf9bccf66faa7ea1ec3874a60e",
+        "guid": null,
+        "url": null,
+        "canonicalUrl": null,
+        "title": null,
+        "author": null,
+        "publishedAt": null,
+        "updatedAt": null,
+        "publishedAtEstimated": true,
+        "summaryHtml": "<math xmlns='http://www.w3.org/1998/Math/MathML'><mrow xlink:type=\"simple\" xlink:show=\"replace\" xlink:href=\"http://golem.ph.utexas.edu\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mrow></math>",
+        "contentHtml": null,
+        "enclosures": []
+      }
+    ]
+  }
+}
